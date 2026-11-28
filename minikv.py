@@ -20,7 +20,15 @@ while True:
         elif (parts [1] in notebook):
             print(notebook[parts[1]])
         else:
-            print("Not found")
+            print("(not found)")
+    elif command == "DELETE":
+        if len(parts) != 2:
+            print("Usage: DELETE key")
+        elif (parts [1] in notebook):
+            del notebook[parts[1]]
+            print("OK")
+        else:
+            print("(not found)")
     else:
         print(f"Unknown command: {command}")
             
