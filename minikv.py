@@ -1,4 +1,11 @@
-notebook = {}
+import json
+import os
+
+if os.path.exists("data.json"):
+    with open("data.json", "r") as file:
+        notebook = json.load(file)
+else:
+    notebook = {}
 while True:
     answer = input("> ")
     parts = answer.split()
@@ -14,6 +21,8 @@ while True:
         else:
             notebook [parts[1]] = parts[2]
             print("OK")
+            with open("data.json", "w") as file:
+                json.dump(notebook, file)
     elif command == "GET":
         if len(parts) != 2:
             print("Usage: GET key")
@@ -27,6 +36,8 @@ while True:
         elif (parts [1] in notebook):
             del notebook[parts[1]]
             print("OK")
+            with open("data.json", "w") as file:
+                json.dump(notebook, file)
         else:
             print("(not found)")
     else:
