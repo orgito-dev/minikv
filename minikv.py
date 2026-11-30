@@ -5,11 +5,13 @@ def save_notebook():
     with open("data.json", "w") as file:
         json.dump(notebook, file)
 
-if os.path.exists("data.json"):
-    with open("data.json", "r") as file:
-        notebook = json.load(file)
-else:
-    notebook = {}
+def load_notebook():
+    if os.path.exists("data.json"):
+        with open("data.json", "r") as file:
+            return json.load(file)
+    else:
+        return {}
+notebook = load_notebook()
 while True:
     answer = input("> ")
     parts = answer.split()
