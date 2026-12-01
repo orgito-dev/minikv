@@ -1,18 +1,20 @@
 import json
 import os
 
-def save_notebook(data):
-    with open("data.json", "w") as file:
+def save_notebook(data, filename):
+    with open(filename, "w") as file:
         json.dump(data, file)
 
-def load_notebook():
-    if os.path.exists("data.json"):
-        with open("data.json", "r") as file:
+def load_notebook(filename):
+    if os.path.exists(filename):
+        with open(filename, "r") as file:
             return json.load(file)
     else:
         return {}
-    
-notebook = load_notebook()
+
+DATA_FILE = "data.json"
+
+notebook = load_notebook(DATA_FILE)
 
 while True:
     answer = input("> ")
@@ -29,7 +31,7 @@ while True:
         else:
             notebook [parts[1]] = parts[2]
             print("OK")
-            save_notebook(notebook)
+            save_notebook(notebook, DATA_FILE)
     elif command == "GET":
         if len(parts) != 2:
             print("Usage: GET key")
@@ -43,7 +45,7 @@ while True:
         elif (parts [1] in notebook):
             del notebook[parts[1]]
             print("OK")
-            save_notebook(notebook)
+            save_notebook(notebook, DATA_FILE)
         else:
             print("(not found)")
     else:
