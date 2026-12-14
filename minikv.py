@@ -44,16 +44,20 @@ def load_notebook(filename):
 
 DATA_FILE = "data.json"
 
+if __name__ == "__main__":
+    notebook = load_notebook(DATA_FILE)
 
-notebook = load_notebook(DATA_FILE)
 
-while True:
-    answer = input("> ")
-    parts = answer.split()
-    if len(parts) == 0:
-        continue
-    command = parts[0].upper()
-    if command == "EXIT":
-        print("Bye")
-        break
-    print(handle_command(notebook, answer))
+if __name__ == "__main__":
+    notebook = load_notebook(DATA_FILE)
+
+    while True:
+        answer = input("> ")
+        parts = answer.split()
+        if len(parts) == 0:
+            continue
+        command = parts[0].upper()
+        if command == "EXIT":
+            print("Bye")
+            break
+        print(handle_command(notebook, answer))
